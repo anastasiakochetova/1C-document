@@ -1,0 +1,392 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_DailyReport_MVP" targetNamespace="https://example.edu/1c-document/mvp">
+  <collaboration id="Collaboration_DailyReport">
+    <participant id="Participant_MVP" name="Учёт трудозатрат (MVP)" processRef="Process_DailyReport"/>
+  </collaboration>
+  <process id="Process_DailyReport" name="Ежедневный отчёт: заполнение, импорт, проверка" isExecutable="false">
+    <laneSet id="LaneSet_1">
+      <lane id="Lane_Employee" name="Сотрудник">
+        <flowNodeRef>Start</flowNodeRef>
+        <flowNodeRef>Choice</flowNodeRef>
+        <flowNodeRef>GW_Method</flowNodeRef>
+        <flowNodeRef>Manual</flowNodeRef>
+        <flowNodeRef>Excel</flowNodeRef>
+        <flowNodeRef>CorrectExcel</flowNodeRef>
+        <flowNodeRef>Submit</flowNodeRef>
+        <flowNodeRef>CorrectReport</flowNodeRef>
+      </lane>
+      <lane id="Lane_Loader" name="Пользователь загрузки">
+        <flowNodeRef>ExcelUpload</flowNodeRef>
+        <flowNodeRef>Preview</flowNodeRef>
+        <flowNodeRef>GW_Confirm</flowNodeRef>
+        <flowNodeRef>Cancel</flowNodeRef>
+      </lane>
+      <lane id="Lane_System" name="Система MVP">
+        <flowNodeRef>ManualDraft</flowNodeRef>
+        <flowNodeRef>Validate</flowNodeRef>
+        <flowNodeRef>GW_Valid</flowNodeRef>
+        <flowNodeRef>CreateDraft</flowNodeRef>
+      </lane>
+      <lane id="Lane_Reviewer" name="Проверяющий">
+        <flowNodeRef>Check</flowNodeRef>
+        <flowNodeRef>GW_Remarks</flowNodeRef>
+        <flowNodeRef>Accept</flowNodeRef>
+        <flowNodeRef>End</flowNodeRef>
+        <flowNodeRef>Return</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="Start" name="Начало">
+      <outgoing>Flow_01</outgoing>
+    </startEvent>
+    <task id="Choice" name="Выбрать способ заполнения">
+      <incoming>Flow_01</incoming>
+      <outgoing>Flow_02</outgoing>
+    </task>
+    <exclusiveGateway id="GW_Method" name="Как заполнить?" gatewayDirection="Diverging">
+      <incoming>Flow_02</incoming>
+      <outgoing>Flow_03</outgoing>
+      <outgoing>Flow_04</outgoing>
+    </exclusiveGateway>
+    <userTask id="Manual" name="Заполнить отчёт вручную">
+      <incoming>Flow_03</incoming>
+      <outgoing>Flow_05</outgoing>
+    </userTask>
+    <userTask id="Excel" name="Подготовить Excel-файл">
+      <incoming>Flow_04</incoming>
+      <outgoing>Flow_06</outgoing>
+    </userTask>
+    <userTask id="ExcelUpload" name="Выбрать файл для импорта">
+      <incoming>Flow_06</incoming>
+      <outgoing>Flow_07</outgoing>
+      <incoming>Flow_10</incoming>
+    </userTask>
+    <serviceTask id="ManualDraft" name="Сохранить отчёт «Черновик»">
+      <incoming>Flow_05</incoming>
+      <outgoing>Flow_15</outgoing>
+    </serviceTask>
+    <serviceTask id="Validate" name="Проверить строки и наличие дублей">
+      <incoming>Flow_07</incoming>
+      <outgoing>Flow_08</outgoing>
+    </serviceTask>
+    <exclusiveGateway id="GW_Valid" name="Есть ошибки?" gatewayDirection="Diverging">
+      <incoming>Flow_08</incoming>
+      <outgoing>Flow_09</outgoing>
+      <outgoing>Flow_11</outgoing>
+    </exclusiveGateway>
+    <userTask id="CorrectExcel" name="Исправить файл">
+      <incoming>Flow_09</incoming>
+      <outgoing>Flow_10</outgoing>
+    </userTask>
+    <userTask id="Preview" name="Проверить предварительные итоги">
+      <incoming>Flow_11</incoming>
+      <outgoing>Flow_12</outgoing>
+    </userTask>
+    <exclusiveGateway id="GW_Confirm" name="Подтвердить?" gatewayDirection="Diverging">
+      <incoming>Flow_12</incoming>
+      <outgoing>Flow_13</outgoing>
+      <outgoing>Flow_14</outgoing>
+    </exclusiveGateway>
+    <endEvent id="Cancel" name="Отмена загрузки">
+      <incoming>Flow_13</incoming>
+    </endEvent>
+    <serviceTask id="CreateDraft" name="Создать отчёты «Черновик»">
+      <incoming>Flow_14</incoming>
+      <outgoing>Flow_16</outgoing>
+    </serviceTask>
+    <userTask id="Submit" name="Передать отчёт «На проверке»">
+      <incoming>Flow_15</incoming>
+      <incoming>Flow_16</incoming>
+      <outgoing>Flow_17</outgoing>
+      <incoming>Flow_23</incoming>
+    </userTask>
+    <userTask id="Check" name="Проверить сведения">
+      <incoming>Flow_17</incoming>
+      <outgoing>Flow_18</outgoing>
+    </userTask>
+    <exclusiveGateway id="GW_Remarks" name="Замечания?" gatewayDirection="Diverging">
+      <incoming>Flow_18</incoming>
+      <outgoing>Flow_19</outgoing>
+      <outgoing>Flow_21</outgoing>
+    </exclusiveGateway>
+    <userTask id="Accept" name="Принять отчёт">
+      <incoming>Flow_19</incoming>
+      <outgoing>Flow_20</outgoing>
+    </userTask>
+    <endEvent id="End" name="Отчёт принят">
+      <incoming>Flow_20</incoming>
+    </endEvent>
+    <userTask id="Return" name="Вернуть с замечаниями">
+      <incoming>Flow_21</incoming>
+      <outgoing>Flow_22</outgoing>
+    </userTask>
+    <userTask id="CorrectReport" name="Исправить существующий отчёт">
+      <incoming>Flow_22</incoming>
+      <outgoing>Flow_23</outgoing>
+    </userTask>
+    <sequenceFlow id="Flow_01" sourceRef="Start" targetRef="Choice"/>
+    <sequenceFlow id="Flow_02" sourceRef="Choice" targetRef="GW_Method"/>
+    <sequenceFlow id="Flow_03" sourceRef="GW_Method" targetRef="Manual" name="Вручную"/>
+    <sequenceFlow id="Flow_04" sourceRef="GW_Method" targetRef="Excel" name="Excel"/>
+    <sequenceFlow id="Flow_05" sourceRef="Manual" targetRef="ManualDraft"/>
+    <sequenceFlow id="Flow_06" sourceRef="Excel" targetRef="ExcelUpload"/>
+    <sequenceFlow id="Flow_07" sourceRef="ExcelUpload" targetRef="Validate"/>
+    <sequenceFlow id="Flow_08" sourceRef="Validate" targetRef="GW_Valid"/>
+    <sequenceFlow id="Flow_09" sourceRef="GW_Valid" targetRef="CorrectExcel" name="Да"/>
+    <sequenceFlow id="Flow_10" sourceRef="CorrectExcel" targetRef="ExcelUpload"/>
+    <sequenceFlow id="Flow_11" sourceRef="GW_Valid" targetRef="Preview" name="Нет"/>
+    <sequenceFlow id="Flow_12" sourceRef="Preview" targetRef="GW_Confirm"/>
+    <sequenceFlow id="Flow_13" sourceRef="GW_Confirm" targetRef="Cancel" name="Нет"/>
+    <sequenceFlow id="Flow_14" sourceRef="GW_Confirm" targetRef="CreateDraft" name="Да"/>
+    <sequenceFlow id="Flow_15" sourceRef="ManualDraft" targetRef="Submit"/>
+    <sequenceFlow id="Flow_16" sourceRef="CreateDraft" targetRef="Submit"/>
+    <sequenceFlow id="Flow_17" sourceRef="Submit" targetRef="Check"/>
+    <sequenceFlow id="Flow_18" sourceRef="Check" targetRef="GW_Remarks"/>
+    <sequenceFlow id="Flow_19" sourceRef="GW_Remarks" targetRef="Accept" name="Нет"/>
+    <sequenceFlow id="Flow_20" sourceRef="Accept" targetRef="End"/>
+    <sequenceFlow id="Flow_21" sourceRef="GW_Remarks" targetRef="Return" name="Да"/>
+    <sequenceFlow id="Flow_22" sourceRef="Return" targetRef="CorrectReport"/>
+    <sequenceFlow id="Flow_23" sourceRef="CorrectReport" targetRef="Submit"/>
+    <textAnnotation id="Annotation_NonAutomated">
+      <text>Передача на проверку и права смены статусов — предлагаемый сценарий. Автоматическая маршрутизация не подтверждена.</text>
+    </textAnnotation>
+    <association id="Association_NonAutomated" sourceRef="Annotation_NonAutomated" targetRef="Submit" associationDirection="None"/>
+    <textAnnotation id="Annotation_Import">
+      <text>После успешного импорта правки вносятся в существующий отчёт. Повторный импорт той же даты заблокирован.</text>
+    </textAnnotation>
+    <association id="Association_Import" sourceRef="Annotation_Import" targetRef="Validate" associationDirection="None"/>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_DailyReport">
+      <bpmndi:BPMNShape id="Participant_MVP_di" bpmnElement="Participant_MVP" isHorizontal="true">
+        <dc:Bounds x="30" y="46" width="2780" height="1050"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Employee_di" bpmnElement="Lane_Employee" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="2720" height="250"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Loader_di" bpmnElement="Lane_Loader" isHorizontal="true">
+        <dc:Bounds x="90" y="310" width="2720" height="245"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="90" y="555" width="2720" height="245"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Reviewer_di" bpmnElement="Lane_Reviewer" isHorizontal="true">
+        <dc:Bounds x="90" y="800" width="2720" height="250"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="150" y="157" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="98" y="198" width="140" height="26"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Choice_di" bpmnElement="Choice">
+        <dc:Bounds x="236" y="138" width="150" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Method_di" bpmnElement="GW_Method">
+        <dc:Bounds x="424" y="150" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="379" y="209" width="150" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Manual_di" bpmnElement="Manual">
+        <dc:Bounds x="526" y="100" width="175" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Excel_di" bpmnElement="Excel">
+        <dc:Bounds x="528" y="214" width="175" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExcelUpload_di" bpmnElement="ExcelUpload">
+        <dc:Bounds x="769" y="371" width="175" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ManualDraft_di" bpmnElement="ManualDraft">
+        <dc:Bounds x="774" y="598" width="168" height="75"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Validate_di" bpmnElement="Validate">
+        <dc:Bounds x="1000" y="594" width="176" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Valid_di" bpmnElement="GW_Valid">
+        <dc:Bounds x="1217" y="607" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1172" y="666" width="150" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CorrectExcel_di" bpmnElement="CorrectExcel">
+        <dc:Bounds x="1220" y="214" width="168" height="75"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Preview_di" bpmnElement="Preview">
+        <dc:Bounds x="1401" y="371" width="190" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Confirm_di" bpmnElement="GW_Confirm">
+        <dc:Bounds x="1645" y="382" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1600" y="441" width="150" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Cancel_di" bpmnElement="Cancel">
+        <dc:Bounds x="1784" y="473" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1732" y="514" width="140" height="26"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CreateDraft_di" bpmnElement="CreateDraft">
+        <dc:Bounds x="1810" y="598" width="175" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Submit_di" bpmnElement="Submit">
+        <dc:Bounds x="2040" y="138" width="175" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="2250" y="859" width="160" height="75"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Remarks_di" bpmnElement="GW_Remarks">
+        <dc:Bounds x="2450" y="869" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2405" y="928" width="150" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Accept_di" bpmnElement="Accept">
+        <dc:Bounds x="2543" y="848" width="160" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="2740" y="867" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2688" y="908" width="140" height="26"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Return_di" bpmnElement="Return">
+        <dc:Bounds x="2542" y="955" width="160" height="70"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CorrectReport_di" bpmnElement="CorrectReport">
+        <dc:Bounds x="2530" y="172" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Annotation_NonAutomated_di" bpmnElement="Annotation_NonAutomated">
+        <dc:Bounds x="1780" y="1032" width="400" height="58"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Annotation_Import_di" bpmnElement="Annotation_Import">
+        <dc:Bounds x="1020" y="1025" width="450" height="62"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_01_di" bpmnElement="Flow_01">
+        <di:waypoint x="186" y="175.0"/>
+        <di:waypoint x="236" y="176.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_02_di" bpmnElement="Flow_02">
+        <di:waypoint x="386" y="176.0"/>
+        <di:waypoint x="424" y="177.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_03_di" bpmnElement="Flow_03">
+        <di:waypoint x="478" y="168"/>
+        <di:waypoint x="504" y="168"/>
+        <di:waypoint x="504" y="138"/>
+        <di:waypoint x="526" y="138"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04_di" bpmnElement="Flow_04">
+        <di:waypoint x="451" y="204"/>
+        <di:waypoint x="451" y="253"/>
+        <di:waypoint x="528" y="253"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05_di" bpmnElement="Flow_05">
+        <di:waypoint x="614" y="176"/>
+        <di:waypoint x="614" y="635"/>
+        <di:waypoint x="774" y="635"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_06_di" bpmnElement="Flow_06">
+        <di:waypoint x="615" y="290"/>
+        <di:waypoint x="615" y="409"/>
+        <di:waypoint x="769" y="409"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07_di" bpmnElement="Flow_07">
+        <di:waypoint x="857" y="447"/>
+        <di:waypoint x="857" y="634"/>
+        <di:waypoint x="1000" y="634"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08_di" bpmnElement="Flow_08">
+        <di:waypoint x="1176" y="634.0"/>
+        <di:waypoint x="1217" y="634.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_09_di" bpmnElement="Flow_09">
+        <di:waypoint x="1244" y="607"/>
+        <di:waypoint x="1244" y="290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1220" y="250"/>
+        <di:waypoint x="1000" y="250"/>
+        <di:waypoint x="1000" y="333"/>
+        <di:waypoint x="857" y="333"/>
+        <di:waypoint x="857" y="371"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1271" y="634"/>
+        <di:waypoint x="1335" y="634"/>
+        <di:waypoint x="1335" y="409"/>
+        <di:waypoint x="1401" y="409"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1591" y="409.0"/>
+        <di:waypoint x="1645" y="409.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1699" y="409"/>
+        <di:waypoint x="1784" y="409"/>
+        <di:waypoint x="1802" y="473"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="1672" y="436"/>
+        <di:waypoint x="1672" y="636"/>
+        <di:waypoint x="1810" y="636"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15">
+        <di:waypoint x="942" y="635"/>
+        <di:waypoint x="1955" y="635"/>
+        <di:waypoint x="1955" y="176"/>
+        <di:waypoint x="2040" y="176"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16">
+        <di:waypoint x="1985" y="635"/>
+        <di:waypoint x="2010" y="635"/>
+        <di:waypoint x="2010" y="176"/>
+        <di:waypoint x="2040" y="176"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17">
+        <di:waypoint x="2215" y="176"/>
+        <di:waypoint x="2329" y="176"/>
+        <di:waypoint x="2329" y="859"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18">
+        <di:waypoint x="2410" y="896.5"/>
+        <di:waypoint x="2450" y="896.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19">
+        <di:waypoint x="2504" y="896"/>
+        <di:waypoint x="2521" y="896"/>
+        <di:waypoint x="2543" y="886"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20">
+        <di:waypoint x="2703" y="886.0"/>
+        <di:waypoint x="2740" y="885.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_21_di" bpmnElement="Flow_21">
+        <di:waypoint x="2477" y="923"/>
+        <di:waypoint x="2477" y="990"/>
+        <di:waypoint x="2542" y="990"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_22_di" bpmnElement="Flow_22">
+        <di:waypoint x="2702" y="990"/>
+        <di:waypoint x="2800" y="990"/>
+        <di:waypoint x="2800" y="210"/>
+        <di:waypoint x="2714" y="210"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_23_di" bpmnElement="Flow_23">
+        <di:waypoint x="2530" y="210"/>
+        <di:waypoint x="2484" y="210"/>
+        <di:waypoint x="2484" y="120"/>
+        <di:waypoint x="2128" y="120"/>
+        <di:waypoint x="2128" y="138"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_NonAutomated_di" bpmnElement="Association_NonAutomated">
+        <di:waypoint x="1850" y="1032"/>
+        <di:waypoint x="2060" y="214"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_Import_di" bpmnElement="Association_Import">
+        <di:waypoint x="1080" y="1025"/>
+        <di:waypoint x="1080" y="674"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
