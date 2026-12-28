@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.22">
+	<ConfigVersions>
+		<Metadata name="Catalog.ВидыРабот" id="38333e62-8624-4c09-9f27-a66719244e8a" configVersion="a0148c69d63fe7438236319a8c13b9ba00000000"/>
+		<Metadata name="Catalog.Проекты" id="8f42724b-31b7-469b-ad9e-664fd30427f5" configVersion="34f52284621a624d8189062c9aa77d5e00000000">
+			<Metadata name="Catalog.Проекты.Attribute.РуководительПроекта" id="b284a7a6-2299-40d2-b9d4-ebe3aaeff06e"/>
+		</Metadata>
+		<Metadata name="Catalog.Сотрудники" id="55da1629-54c0-4af7-b75a-421e86b7dac4" configVersion="b5ff1843e481734d9d1064a76b17efb500000000">
+			<Metadata name="Catalog.Сотрудники.Attribute.Подразделение" id="3de67d01-bc77-41b2-b780-c93e29aec8d3"/>
+		</Metadata>
+		<Metadata name="CommonModule.ДашбордТрудозатрат" id="ec1c3c88-2c4b-477d-8f6a-108074768520" configVersion="04ca0807f980bb46ae8211dd7f73637200000000"/>
+		<Metadata name="CommonModule.ДашбордТрудозатрат.Module" id="ec1c3c88-2c4b-477d-8f6a-108074768520.0" configVersion="cef37dd9605fb34a93d9fca8d21a8b6600000000"/>
+		<Metadata name="CommonModule.ДашбордТрудозатратТесты" id="c8a1199c-c693-4a52-97de-17836cac912d" configVersion="56395686cc17a24884d010083ed37d9b00000000"/>
+		<Metadata name="CommonModule.ДашбордТрудозатратТесты.Module" id="c8a1199c-c693-4a52-97de-17836cac912d.0" configVersion="d085f36038ca6a45ad91fb79a6238ef400000000"/>
+		<Metadata name="Configuration.УчетТрудозатрат" id="22f9420f-b248-4922-b0ae-31fbb63b3d40" configVersion="8bc1bf3461598745ab5504237807403e00000000"/>
+		<Metadata name="DataProcessor.ДашбордТрудозатрат" id="fba19fcd-a466-4bef-be12-735ef42e293b" configVersion="480030052c6b6245bc2a538920dbb96100000000"/>
+		<Metadata name="DataProcessor.ДашбордТрудозатрат.Form.Форма" id="b0ffc696-c5a2-41d5-af93-5bb9898cd2c4" configVersion="0992d7ecf2a41c4dbd78d4bb0537d6fb00000000"/>
+		<Metadata name="DataProcessor.ДашбордТрудозатрат.Form.Форма.Form" id="b0ffc696-c5a2-41d5-af93-5bb9898cd2c4.0" configVersion="7378b800a4d9ce4b8dffcb2fa21a258100000000"/>
+		<Metadata name="DataProcessor.ДашбордТрудозатрат.ObjectModule" id="fba19fcd-a466-4bef-be12-735ef42e293b.0" configVersion="32577c0272bb284985e840837b7176e100000000"/>
+		<Metadata name="Document.ЕжедневныйОтчет" id="10ecb1cd-4de0-44a5-a4f4-4a3e8de809fd" configVersion="306b8735e8d13e41a6dfcb389b0a9fb900000000">
+			<Metadata name="Document.ЕжедневныйОтчет.TabularSection.Работы.Attribute.Содержание" id="0aea1891-7400-428f-ab0d-128a73ef74c7"/>
+			<Metadata name="Document.ЕжедневныйОтчет.TabularSection.Работы.Attribute.Проект" id="3f18d971-8353-487e-ba5d-0c275cfc43b3"/>
+			<Metadata name="Document.ЕжедневныйОтчет.Attribute.ИтогоЧасов" id="53055c6f-91a4-4a13-8928-e307f4e85f85"/>
+			<Metadata name="Document.ЕжедневныйОтчет.Attribute.Комментарий" id="63fd890f-28c2-413f-8cb1-6885b61526a5"/>
+			<Metadata name="Document.ЕжедневныйОтчет.Attribute.Сотрудник" id="6b50e2fb-b2fb-4f33-83c8-808c0b4dcb95"/>
+			<Metadata name="Document.ЕжедневныйОтчет.TabularSection.Работы.Attribute.Часы" id="6cce3a8b-40b5-4f38-ba61-4c08139a7a5c"/>
+			<Metadata name="Document.ЕжедневныйОтчет.TabularSection.Работы.Attribute.ВидРабот" id="a6cc8a6e-56c5-49e2-bf34-39460c74afe5"/>
+			<Metadata name="Document.ЕжедневныйОтчет.TabularSection.Работы" id="fb1a9d00-6577-4091-847b-9e8dbddb2c29"/>
+		</Metadata>
+		<Metadata name="Document.ЕжедневныйОтчет.Form.ФормаСписка" id="0fa108b1-e75e-455a-af60-933038447627" configVersion="97007ba000bd0b46ae763709edf5e48800000000"/>
+		<Metadata name="Document.ЕжедневныйОтчет.Form.ФормаСписка.Form" id="0fa108b1-e75e-455a-af60-933038447627.0" configVersion="4e7726aba37f8548bed8ff9945f6c01a00000000"/>
+		<Metadata name="Document.ЕжедневныйОтчет.ObjectModule" id="10ecb1cd-4de0-44a5-a4f4-4a3e8de809fd.0" configVersion="7d78b729eb38814fb31f85136435966d00000000"/>
+		<Metadata name="InformationRegister.ПрогнозированиеЗанятости" id="069ad04f-0030-4466-970c-38b4543df12b" configVersion="50b917d8cef5614185b98550b99ccb7500000000">
+			<Metadata name="InformationRegister.ПрогнозированиеЗанятости.Resource.Часы" id="0ac25150-eace-4442-9ee1-ac59302e9d11"/>
+			<Metadata name="InformationRegister.ПрогнозированиеЗанятости.Dimension.ВидРабот" id="2d0a9ef7-a5d3-4837-83c5-a765f4443de1"/>
+			<Metadata name="InformationRegister.ПрогнозированиеЗанятости.Dimension.Сотрудник" id="474d9e7d-fd09-4e14-822c-04b993c59161"/>
+			<Metadata name="InformationRegister.ПрогнозированиеЗанятости.Dimension.Дата" id="d4952fe0-80a9-4045-8d80-575c83ca8af1"/>
+			<Metadata name="InformationRegister.ПрогнозированиеЗанятости.Dimension.Проект" id="e4355fd6-0975-451c-a1fe-da6181ef2123"/>
+		</Metadata>
+		<Metadata name="InformationRegister.ПроизводственныйКалендарь" id="a6f9fc87-bee3-400d-bd70-a0ec0298a729" configVersion="5adcf74af4debf48bd16562f023c115c00000000">
+			<Metadata name="InformationRegister.ПроизводственныйКалендарь.Resource.Часы" id="00b682a5-5050-4ede-9504-a2f18f58f8f3"/>
+			<Metadata name="InformationRegister.ПроизводственныйКалендарь.Dimension.Дата" id="a33f9b41-7fcd-49e5-ae3a-0fed8dd237f4"/>
+		</Metadata>
+		<Metadata name="Language.Русский" id="d9842531-eb80-4492-9b0b-167ed234e1b7" configVersion="72a1c9b1ec288b4393786748caac920900000000"/>
+		<Metadata name="Subsystem.УчетРабочегоВремени" id="b1a43497-fee7-4654-80f0-4e675f0752bd" configVersion="aa628bb7514e5f41ba954a3f985ef8dd00000000"/>
+	</ConfigVersions>
+</ConfigDumpInfo>
